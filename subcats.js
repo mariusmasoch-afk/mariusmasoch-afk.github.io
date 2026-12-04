@@ -10,7 +10,8 @@ window.SUBCATS = {
       { id: 'hotels',      label: 'Hôtels',      desc: 'Nos coups de cœur pour dormir et séjourner.' },
       { id: 'montres',     label: 'Montres',     desc: 'Tests, guides de taille et conseils d’entretien.' },
       { id: 'accessoires', label: 'Accessoires', desc: 'Bracelets, soins et petites pièces du quotidien.' },
-      { id: 'loisirs',     label: 'Loisirs',     desc: 'Escapades, sorties et guides pratiques.' }
+      { id: 'loisirs',     label: 'Loisirs',     desc: 'Escapades, sorties et guides pratiques.' },
+      { id: 'sport',       label: 'Sport',       desc: 'Chaussures, gilets et équipement testés à l’effort.' }
     ]
   },
   sport: {
