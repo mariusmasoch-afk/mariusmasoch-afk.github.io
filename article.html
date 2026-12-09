@@ -395,8 +395,20 @@
       const mins  = a.temps_lecture ? `${a.temps_lecture} min de lecture` : '';
 
       // Mettre à jour le <title> et la meta description
-      document.title = `${a.titre} — Les Heures Flâneuses`;
-      document.getElementById('meta-desc').setAttribute('content', a.extrait || '');
+      // Title : Google coupe vers 60 caractères. On n'ajoute le nom du site que s'il tient en entier,
+      // sinon il repousserait la fin du titre hors de l'affichage.
+      const SUFFIXE = ' — Les Heures Flâneuses';
+      const titleTag = (a.titre + SUFFIXE).length <= 60 ? a.titre + SUFFIXE : a.titre;
+      document.title = titleTag;
+      // Description : meta_desc (rédigée pour Google) si elle existe, sinon l'extrait ; coupée à 155 caractères max.
+      const trimDesc = (t) => {
+        t = (t || '').replace(/\s+/g, ' ').trim();
+        if (t.length <= 155) return t;
+        const cut = t.slice(0, 154);
+        return cut.slice(0, Math.max(cut.lastIndexOf(' '), 100)).replace(/[\s,;:.\-–—]+$/, '') + '…';
+      };
+      const metaDesc = trimDesc(a.meta_desc || a.extrait);
+      document.getElementById('meta-desc').setAttribute('content', metaDesc);
 
       // Canonical
       let canonical = document.querySelector('link[rel="canonical"]');
@@ -406,8 +418,8 @@
       // Open Graph
       const ogMetas = {
         'og:type':        'article',
-        'og:title':       `${a.titre} — Les Heures Flâneuses`,
-        'og:description': a.extrait || '',
+        'og:title':       titleTag,
+        'og:description': metaDesc,
         'og:url':         `https://lesheuresflaneuses.fr/article.html?slug=${a.slug}`,
         'og:image':       a.image_url || 'https://lesheuresflaneuses.fr/og-cover.jpg',
         'article:published_time': a.date_creation,
@@ -422,8 +434,8 @@
 
       // Twitter Card
       const twitterMetas = {
-        'twitter:title':       `${a.titre} — Les Heures Flâneuses`,
-        'twitter:description': a.extrait || '',
+        'twitter:title':       titleTag,
+        'twitter:description': metaDesc,
         'twitter:image':       a.image_url || 'https://lesheuresflaneuses.fr/og-cover.jpg',
       };
       Object.entries(twitterMetas).forEach(([name, content]) => {
@@ -438,7 +450,7 @@
         '@context': 'https://schema.org',
         '@type': 'Article',
         headline: a.titre,
-        description: a.extrait || '',
+        description: metaDesc,
         image: a.image_url || 'https://lesheuresflaneuses.fr/og-cover.jpg',
         datePublished: a.date_creation,
         dateModified: a.date_modification || a.date_creation,
