@@ -398,8 +398,11 @@
       // Title : Google coupe vers 60 caractères. On n'ajoute le nom du site que s'il tient en entier,
       // sinon il repousserait la fin du titre hors de l'affichage.
       const SUFFIXE = ' — Les Heures Flâneuses';
-      const titleTag = (a.titre + SUFFIXE).length <= 60 ? a.titre + SUFFIXE : a.titre;
+      // titre_seo : titre court réservé à Google (jamais affiché dans la page, le H1 reste a.titre).
+      const baseTitle = a.titre_seo || a.titre;
+      const titleTag = (baseTitle + SUFFIXE).length <= 60 ? baseTitle + SUFFIXE : baseTitle;
       document.title = titleTag;
+      const socialTitle = a.titre + SUFFIXE;
       // Description : meta_desc (rédigée pour Google) si elle existe, sinon l'extrait ; coupée à 155 caractères max.
       const trimDesc = (t) => {
         t = (t || '').replace(/\s+/g, ' ').trim();
@@ -418,7 +421,7 @@
       // Open Graph
       const ogMetas = {
         'og:type':        'article',
-        'og:title':       titleTag,
+        'og:title':       socialTitle,
         'og:description': metaDesc,
         'og:url':         `https://lesheuresflaneuses.fr/article.html?slug=${a.slug}`,
         'og:image':       a.image_url || 'https://lesheuresflaneuses.fr/og-cover.jpg',
@@ -434,7 +437,7 @@
 
       // Twitter Card
       const twitterMetas = {
-        'twitter:title':       titleTag,
+        'twitter:title':       socialTitle,
         'twitter:description': metaDesc,
         'twitter:image':       a.image_url || 'https://lesheuresflaneuses.fr/og-cover.jpg',
       };
