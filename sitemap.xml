@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://lesheuresflaneuses.fr/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://lesheuresflaneuses.fr/categorie.html?cat=lifestyle</loc>
@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://lesheuresflaneuses.fr/categorie.html?cat=sport</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://lesheuresflaneuses.fr/categorie.html?cat=lifestyle&amp;sub=accessoires</loc>
@@ -34,7 +34,7 @@
   </url>
   <url>
     <loc>https://lesheuresflaneuses.fr/categorie.html?cat=sport&amp;sub=objets-connectes</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://lesheuresflaneuses.fr/categorie.html?cat=lifestyle&amp;sub=sport</loc>
@@ -43,6 +43,16 @@
   <url>
     <loc>https://lesheuresflaneuses.fr/categorie.html?cat=sport&amp;sub=veille-techno</loc>
     <lastmod>2026-11-10</lastmod>
+  </url>
+  <url>
+    <loc>https://lesheuresflaneuses.fr/article.html?slug=avis-belkin-ultracharge-pro-batterie-externe-magnetique-10k</loc>
+    <lastmod>2026-12-09</lastmod>
+    <image:image><image:loc>https://lesheuresflaneuses.fr/images/belkin-ultracharge-pro/ultracharge-pro-1.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://lesheuresflaneuses.fr/article.html?slug=avis-belkin-boostcharge-pro-support-recharge-magnetique-pliable</loc>
+    <lastmod>2026-12-09</lastmod>
+    <image:image><image:loc>https://lesheuresflaneuses.fr/images/belkin-boostcharge-pro/boostcharge-pro-photo-1.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://lesheuresflaneuses.fr/article.html?slug=avis-rolling-square-aircard-pro-dual-tracker-carte</loc>
