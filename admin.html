@@ -1302,17 +1302,26 @@
     // parasites (police, interlignage, variables Tailwind…) avant insertion, pour ne garder
     // que la mise en forme utile (gras, italique, liens, listes…).
     e.preventDefault();
+    const text = e.clipboardData.getData('text/plain');
+    const trimmed = (text || '').trim();
+    // Code HTML collé en texte (article préparé avec les blocs de la rédaction :
+    // spec-table, score-block, pros-cons, faq-block…) : on l'insère comme HTML
+    // assaini, pour garder exactement la même mise en page que les autres articles.
+    if (trimmed.startsWith('<') && trimmed.includes('</')) {
+      document.execCommand('insertHTML', false, sanitizePastedHTML(trimmed, true));
+      return;
+    }
     const html = e.clipboardData.getData('text/html');
     if (html) {
       document.execCommand('insertHTML', false, sanitizePastedHTML(html));
     } else {
-      const text = e.clipboardData.getData('text/plain');
       document.execCommand('insertText', false, text);
     }
   }
 
-  function sanitizePastedHTML(html) {
-    const ALLOWED_TAGS = new Set(['P','DIV','SPAN','B','STRONG','I','EM','U','A','UL','OL','LI','BR','H2','H3','H4','BLOCKQUOTE']);
+  function sanitizePastedHTML(html, keepBlocks) {
+    const ALLOWED_TAGS = new Set(['P','DIV','SPAN','B','STRONG','I','EM','U','A','UL','OL','LI','BR','H2','H3','H4','BLOCKQUOTE','TABLE','THEAD','TBODY','TR','TH','TD','FIGURE','FIGCAPTION','IMG','DETAILS','SUMMARY','HR']);
+    const ALLOWED_ATTRS = new Set(['class','style','contenteditable','href','src','alt','loading','width','height']);
     const doc = new DOMParser().parseFromString(html, 'text/html');
 
     function clean(node) {
@@ -1324,9 +1333,13 @@
             node.removeChild(child);
             return;
           }
-          const keepHref = child.tagName === 'A' ? child.getAttribute('href') : null;
-          Array.from(child.attributes).forEach(attr => child.removeAttribute(attr.name));
-          if (keepHref) child.setAttribute('href', keepHref);
+          Array.from(child.attributes).forEach(attr => {
+            const name = attr.name.toLowerCase();
+            const value = attr.value || '';
+            const unsafe = (name === 'href' || name === 'src') && !/^(https?:|\/|article\.html|#|mailto:)/i.test(value.trim());
+            const blockAttr = (name === 'class' || name === 'style' || name === 'contenteditable') && !keepBlocks;
+            if (!ALLOWED_ATTRS.has(name) || unsafe || blockAttr) child.removeAttribute(attr.name);
+          });
           clean(child);
         } else if (child.nodeType !== 3) { // ni texte ni élément (commentaires…)
           node.removeChild(child);
